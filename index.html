@@ -409,6 +409,15 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
   .print-bar { display: none; }
   .slabel { break-after: avoid; page-break-after: avoid; }
   .exp-head, .exp-co, .exp-sub { break-after: avoid; page-break-after: avoid; }
+  /* Chrome sometimes refuses to split flex rows across pages and pushes the whole
+     experience block to the next page: use plain block flow in print */
+  .exp-item { display: block; position: relative; padding-left: 22px; }
+  .dot-col { position: absolute; left: 0; top: 0; }
+  .bullets { display: block; }
+  .bullets li + li { margin-top: 4px; }
+  .tgroups { display: block; }
+  .tgroups > .tgroup { display: inline-block; vertical-align: top; width: calc(50% - 10px); margin: 0 0 6px; }
+  .tgroups > .tgroup:nth-child(odd) { margin-right: 16px; }
   .bullets li, .proj-card, .edu-item, .header, .etags, .tgrid, .lang-row {
     page-break-inside: avoid;
     break-inside: avoid;
