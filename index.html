@@ -187,6 +187,12 @@ a { color: inherit; text-decoration: none; }
 
 /* TOOLS */
 .tgrid { display: flex; flex-wrap: wrap; gap: 5px; }
+.tgroups { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.tgroups > .tgroup { flex: 1 1 calc(50% - 8px); }
+.tgroup { font-size: 11.5px; color: var(--t2); line-height: 1.45; }
+.tgroup-label { font-weight: 600; color: var(--a); margin-right: 6px; }
+.tgroup-label::after { content: ":"; }
+@media (max-width: 580px) { .tgroups > .tgroup { flex-basis: 100%; } }
 .tchip {
   padding: 3px 9px;
   background: var(--al);
@@ -204,8 +210,6 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 18px;
   border-bottom: 1px solid #f0ebf8;
   margin-bottom: 18px;
-  page-break-inside: avoid;
-  break-inside: avoid;
 }
 .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 .dot-col {
@@ -404,7 +408,8 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
   .page { max-width: 100%; box-shadow: none; border-radius: 0; }
   .print-bar { display: none; }
   .slabel { break-after: avoid; page-break-after: avoid; }
-  .exp-item, .proj-card, .edu-item, .header, .etags, .tgrid, .lang-row {
+  .exp-head, .exp-co, .exp-sub { break-after: avoid; page-break-after: avoid; }
+  .bullets li, .proj-card, .edu-item, .header, .etags, .tgrid, .lang-row {
     page-break-inside: avoid;
     break-inside: avoid;
   }
@@ -436,19 +441,19 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
   <div class="header">
     <div class="header-text">
       <h1><span lang="en">Natalja Levaskovica</span><span lang="lv">Nataļja Levaškoviča</span></h1>
-      <div class="job-title"><span lang="en">Generative AI Specialist · AI Video, Visual Content &amp; AI-Assisted Web Development</span><span lang="lv">Ģeneratīvā AI speciāliste · AI video, vizuālais saturs un AI atbalstīta tīmekļa izstrāde</span></div>
+      <div class="job-title"><span lang="en">Generative AI Specialist · AI Video, Visual Content &amp; AI-Assisted Web Development</span><span lang="lv">Ģeneratīvā AI speciāliste · AI video, vizuālais saturs un tīmekļa vietņu izveide ar AI rīkiem</span></div>
       <p class="summary" lang="en">
         Generative AI specialist and visual storyteller working since 2024 across the full cycle, from brief to live result:
         AI video production with consistent characters, prompt and system prompt engineering, image generation,
         AI music, and websites built with AI-assisted development and deployed on their own domains.
-        Worked full-time at an AI startup and built a freelance client practice. Brings 12+ years of HR experience in stakeholder communication and structured processes.
+        Worked full-time at an AI startup and completed commissioned AI projects. Previous HR experience in large organisations: organising processes and time, communication between management and employees.
       </p>
       <p class="summary" lang="lv">
-        Ģeneratīvā AI speciāliste un vizuālo stāstu veidotāja. Kopš 2024. gada strādāju pilnā ciklā, no uzdevuma līdz gatavam rezultātam:
-        AI video ar konsekventiem tēliem, promptu un sistēmas promptu inženierija, attēlu ģenerēšana, AI mūzika
-        un tīmekļa vietnes, kas izstrādātas ar AI atbalstu un publicētas savos domēnos.
-        Esmu strādājusi pilnu slodzi AI jaunuzņēmumā un izveidojusi savu ārštata klientu loku. Vairāk nekā 12 gadu pieredze personāla jomā ir devusi prasmes
-        komunikācijā ar iesaistītajām pusēm un strukturētu procesu vadībā.
+        Ģeneratīvā AI speciāliste un vizuālo stāstu veidotāja. Kopš 2024. gada īstenoju projektus pilnā ciklā — no uzdevuma līdz gatavam rezultātam:
+        AI video ar vienotiem tēliem, promptu un sistēmas promptu inženierija, attēlu ģenerēšana, AI mūzika
+        un tīmekļa vietnes ar savu domēnu, izveidotas ar AI rīkiem.
+        Esmu strādājusi pilnā slodzē AI jaunuzņēmumā un veikusi AI projektus pēc pasūtījuma.
+        Iepriekšējā pieredze personāla jomā lielos uzņēmumos — procesu un laika organizēšana, komunikācija starp vadību un darbiniekiem.
       </p>
       <div class="contacts">
         <a id="email-chip" href="mailto:natalja.levaskovica@inbox.lv">
@@ -487,15 +492,15 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
       <span class="etag" lang="en">Prompt &amp; System Prompt Engineering</span>
       <span class="etag" lang="lv">Promptu un sistēmas promptu inženierija</span>
       <span class="etag" lang="en">Character Consistency</span>
-      <span class="etag" lang="lv">Tēlu konsekvence</span>
+      <span class="etag" lang="lv">Tēlu vienotība (character consistency)</span>
       <span class="etag" lang="en">AI Video Editing (Outfit &amp; Background Swap)</span>
-      <span class="etag" lang="lv">AI video rediģēšana (apģērba un fona nomaiņa)</span>
+      <span class="etag" lang="lv">AI video apstrāde (apģērba un fona nomaiņa)</span>
       <span class="etag" lang="en">AI Music &amp; Audio</span>
       <span class="etag" lang="lv">AI mūzika un audio</span>
       <span class="etag" lang="en">AI-Assisted Web Development</span>
-      <span class="etag" lang="lv">AI atbalstīta tīmekļa izstrāde</span>
-      <span class="etag" lang="en">Custom GPTs, Bots &amp; Automation</span>
-      <span class="etag" lang="lv">Pielāgoti GPT, boti un automatizācija</span>
+      <span class="etag" lang="lv">Tīmekļa vietņu izveide ar AI rīkiem</span>
+      <span class="etag" lang="en">Claude Skills, Bots &amp; Automation</span>
+      <span class="etag" lang="lv">Claude Skills, boti un automatizācija</span>
       <span class="etag" lang="en">Visual Storytelling</span>
       <span class="etag" lang="lv">Vizuālā stāstniecība</span>
     </div>
@@ -504,33 +509,13 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
   <!-- TOOLS -->
   <div class="section">
     <div class="slabel"><span lang="en">AI Tools &amp; Software</span><span lang="lv">AI rīki un programmatūra</span></div>
-    <div class="tgrid">
-      <span class="tchip">Kling</span>
-      <span class="tchip">Veo 3.1</span>
-      <span class="tchip">Seedance</span>
-      <span class="tchip">Seedream</span>
-      <span class="tchip">Nano Banana Pro</span>
-      <span class="tchip">Midjourney</span>
-      <span class="tchip">Flux</span>
-      <span class="tchip">GPT-Image</span>
-      <span class="tchip">Suno</span>
-      <span class="tchip">ElevenLabs</span>
-      <span class="tchip">MMAudio</span>
-      <span class="tchip">Filmora</span>
-      <span class="tchip">CapCut</span>
-      <span class="tchip">Lightroom</span>
-      <span class="tchip">PicsArt</span>
-      <span class="tchip">ChatGPT</span>
-      <span class="tchip">Claude</span>
-      <span class="tchip">Claude Code</span>
-      <span class="tchip">Gemini / Google AI Studio</span>
-      <span class="tchip">NotebookLM</span>
-      <span class="tchip">GitHub</span>
-      <span class="tchip">Cloudflare</span>
-      <span class="tchip">Vercel</span>
-      <span class="tchip" lang="en">Python (AI-assisted)</span>
-      <span class="tchip" lang="lv">Python (ar AI atbalstu)</span>
-      <span class="tchip">n8n</span>
+    <div class="tgrid tgroups">
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">AI video</span><span lang="lv">AI video</span></span><span class="tgroup-tools">Kling, Veo, Seedance</span></div>
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">AI images</span><span lang="lv">AI attēli</span></span><span class="tgroup-tools">Midjourney, Nano Banana, Seedream, Flux, GPT Image</span></div>
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">AI music &amp; voice</span><span lang="lv">AI mūzika un balss</span></span><span class="tgroup-tools">Suno, ElevenLabs</span></div>
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">LLMs</span><span lang="lv">Valodu modeļi</span></span><span class="tgroup-tools">ChatGPT, Claude, Gemini</span></div>
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">Editing</span><span lang="lv">Montāža un apstrāde</span></span><span class="tgroup-tools">CapCut, Filmora, Lightroom, Picsart</span></div>
+      <div class="tgroup"><span class="tgroup-label"><span lang="en">Web &amp; automation</span><span lang="lv">Vietnes un automatizācija</span></span><span class="tgroup-tools">Claude Code, GitHub, Cloudflare, Vercel, n8n</span></div>
     </div>
   </div>
 
@@ -542,23 +527,23 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
       <div class="dot-col"><div class="dot live"></div></div>
       <div class="exp-body">
         <div class="exp-head">
-          <span class="exp-title"><span lang="en">Generative AI Specialist · Freelance</span><span lang="lv">Ģeneratīvā AI speciāliste · ārštatā</span></span>
+          <span class="exp-title"><span lang="en">Generative AI Specialist · Commissioned projects</span><span lang="lv">Ģeneratīvā AI speciāliste · projekti pēc pasūtījuma</span></span>
           <span class="exp-dates"><span lang="en">Nov 2024 — Present</span><span lang="lv">2024. gada novembris — šobrīd</span></span>
         </div>
-        <div class="exp-co"><span lang="en">Various Clients · Independent · Riga, Latvia</span><span lang="lv">Dažādi klienti · neatkarīga darbība · Rīga, Latvija</span></div>
+        <div class="exp-co"><span lang="en">Riga, Latvia</span><span lang="lv">Rīga, Latvija</span></div>
         <ul class="bullets">
-          <li lang="en">AI video, image and web production for clients, from brief to live result: AI video ads for online marketplaces and social media, with visuals, motion, text and audio combined into one story.</li>
-          <li lang="lv">AI video, attēlu un tīmekļa risinājumu izstrāde klientiem no uzdevuma līdz gatavam rezultātam: AI video reklāmas interneta tirdzniecības platformām un sociālajiem tīkliem, kur attēls, kustība, teksts un skaņa apvienoti vienā stāstā.</li>
+          <li lang="en">AI video, image and website production for clients, from brief to final result: ads for online marketplaces and social media.</li>
+          <li lang="lv">AI video, attēlu un tīmekļa vietņu veidošana klientiem — no uzdevuma līdz gatavam rezultātam: reklāmas tiešsaistes tirdzniecības platformām un sociālajiem tīkliem.</li>
           <li lang="en">Episodic AI video series with consistent characters, including AI avatars of real people (with their consent); outfit and background replacement on existing footage.</li>
-          <li lang="lv">Vairāku sēriju AI video ar konsekventiem tēliem, tostarp reālu cilvēku AI avatāri (ar viņu piekrišanu); apģērba un fona nomaiņa jau uzņemtos video.</li>
+          <li lang="lv">AI video sērijas ar vienotiem tēliem, tostarp reālu cilvēku AI avatāri (ar viņu piekrišanu); apģērba un fona nomaiņa jau uzņemtos video.</li>
           <li lang="en">Websites and landing pages built with AI-assisted development (Claude Code, GitHub, Cloudflare, Vercel): custom CMS and admin panel, SEO articles, affiliate integration and ongoing updates.</li>
-          <li lang="lv">Tīmekļa vietnes un landing lapas, izstrādātas ar AI atbalstu (Claude Code, GitHub, Cloudflare, Vercel): pielāgota satura pārvaldības sistēma (CMS) un administrēšanas panelis, SEO raksti, partnerprogrammu (affiliate) integrācija un regulāri atjauninājumi.</li>
+          <li lang="lv">Tīmekļa vietnes un landing lapas, izveidotas ar AI rīkiem (Claude Code, GitHub, Cloudflare, Vercel): individuāli izstrādāta satura pārvaldības sistēma (CMS) un administrēšanas panelis, SEO raksti, partnerprogrammu (affiliate) integrācija un regulāra atjaunināšana.</li>
           <li lang="en">Full launch cycle: domain setup, deployment, Google Search Console and page indexing.</li>
-          <li lang="lv">Pilns palaišanas cikls: domēna iestatīšana, publicēšana, Google Search Console un lapu indeksēšana.</li>
-          <li lang="en">Launched a paid digital product on AI video editing; built custom GPTs for visual creators and Telegram bots for automated news delivery and AI image generation via API.</li>
-          <li lang="lv">Laidu klajā maksas digitālo produktu par AI video rediģēšanu; izveidoju pielāgotus GPT vizuālā satura veidotājiem un Telegram botus automātiskai ziņu piegādei un AI attēlu ģenerēšanai, izmantojot API.</li>
+          <li lang="lv">Vietņu palaišana no sākuma līdz beigām: domēna iestatīšana, publicēšana, Google Search Console pieslēgšana un lapu indeksēšana.</li>
+          <li lang="en">Creating and selling digital products (e.g. a paid product on editing real footage with AI); building Telegram bots for automated news delivery and AI image generation via API.</li>
+          <li lang="lv">Digitālu produktu izveide un pārdošana (piemēram, maksas produkts par reāla video apstrādi ar AI); Telegram botu izveide automātiskai ziņu piegādei un AI attēlu ģenerēšanai, izmantojot API.</li>
         </ul>
-        <div class="exp-sub"><span lang="en">Selected local projects · Latvia</span><span lang="lv">Vietējie projekti (izlase) · Latvija</span></div>
+        <div class="exp-sub"><span lang="en">Selected local projects · Latvia</span><span lang="lv">Daži vietējie projekti · Latvija</span></div>
         <ul class="bullets">
           <li lang="en">Promotional social media video for <strong>Jelgavas novada pašvaldība</strong> (Jelgava Municipality).</li>
           <li lang="lv">Reklāmas video sociālajiem tīkliem <strong>Jelgavas novada pašvaldībai</strong>.</li>
@@ -567,7 +552,7 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
         </ul>
         <ul class="bullets award-list">
           <li lang="en">Kling AI Ad Master Dual Challenges — 3rd Place (Popularity Award), March 2025</li>
-          <li lang="lv">Kling AI Ad Master Dual Challenges — 3. vieta (popularitātes balva), 2025. gada marts</li>
+          <li lang="lv">Kling AI Ad Master Dual Challenges — 3. vieta (skatītāju simpātiju balva), 2025. gada marts</li>
         </ul>
       </div>
     </div>
@@ -579,16 +564,16 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
           <span class="exp-title"><span lang="en">AI Visual Content Creator &amp; Prompt Engineer</span><span lang="lv">AI vizuālā satura veidotāja un promptu inženiere</span></span>
           <span class="exp-dates"><span lang="en">Oct 2025 — Feb 2026</span><span lang="lv">2025. gada oktobris — 2026. gada februāris</span></span>
         </div>
-        <div class="exp-co"><span lang="en">Early-stage AI Startup (Social App) · Cyprus · Full-time, Remote</span><span lang="lv">Agrīnas stadijas AI jaunuzņēmums (sociālā lietotne) · Kipra · pilna slodze, attālināti</span></div>
+        <div class="exp-co"><span lang="en">AI Startup (Social App) · Cyprus · Full-time, Remote</span><span lang="lv">AI jaunuzņēmums (sociālā lietotne) · Kipra · pilna slodze, attālināti</span></div>
         <ul class="bullets">
           <li lang="en">Created script-based visual content for a generative AI social app, working with a scriptwriter to place real users into AI-generated scenes that follow predefined storylines.</li>
-          <li lang="lv">Veidoju scenārijos balstītu vizuālo saturu ģeneratīvā AI sociālajai lietotnei: kopā ar scenāristu iekļāvu reālus lietotājus AI ģenerētās ainās, kas seko iepriekš noteiktiem sižetiem.</li>
-          <li lang="en">Designed and optimized structured prompts for maximum character consistency in multi-user scenes.</li>
-          <li lang="lv">Izstrādāju un optimizēju strukturētus promptus, lai ainās ar vairākiem lietotājiem tēli būtu maksimāli konsekventi.</li>
+          <li lang="lv">Ciešā sadarbībā ar scenāristu veidoju vizuālo saturu pēc scenārijiem ģeneratīvā AI sociālajai lietotnei: ievietoju reālus lietotājus AI ģenerētās ainās atbilstoši iepriekš izstrādātiem sižetiem.</li>
+          <li lang="en">Designed and optimised structured prompts for integrating real users into AI scenes, keeping their likeness as accurate as possible even with several users in one frame.</li>
+          <li lang="lv">Izstrādāju un optimizēju strukturētus promptus reālu lietotāju integrēšanai AI ainās, saglabājot maksimālu līdzību oriģinālam arī tad, ja kadrā ir vairāki lietotāji.</li>
           <li lang="en">Built master prompts with predefined AI roles to streamline workflows and speed up production.</li>
-          <li lang="lv">Izveidoju galvenos promptus (master prompts) ar iepriekš definētām AI lomām, lai vienkāršotu darba plūsmas un paātrinātu satura veidošanu.</li>
+          <li lang="lv">Izveidoju galvenos promptus (master prompts) ar iepriekš definētām AI lomām, lai vienkāršotu darba procesus un paātrinātu satura veidošanu.</li>
           <li lang="en">Developed prompt frameworks based on official model documentation, prompt guidelines and performance analysis; led prompt validation and quality testing across large volumes of diverse user photos.</li>
-          <li lang="lv">Izstrādāju promptu ietvarus, balstoties uz modeļu oficiālo dokumentāciju, promptu vadlīnijām un rezultātu analīzi; vadīju promptu validāciju un kvalitātes testēšanu ar lielu apjomu dažādu lietotāju fotoattēlu.</li>
+          <li lang="lv">Izstrādāju promptu ietvarus, pamatojoties uz modeļu oficiālo dokumentāciju, promptu vadlīnijām un rezultātu analīzi; vadīju promptu pārbaudi un kvalitātes testēšanu, izmantojot lielu skaitu dažādu lietotāju fotoattēlu.</li>
           <li lang="en">Tools: Nano Banana &amp; Nano Banana Pro, Seedream 4/4.5, Veo 3.1, ChatGPT, Google AI Studio (Gemini), NotebookLM.</li>
           <li lang="lv">Rīki: Nano Banana un Nano Banana Pro, Seedream 4/4.5, Veo 3.1, ChatGPT, Google AI Studio (Gemini), NotebookLM.</li>
         </ul>
@@ -604,26 +589,26 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
 
       <div class="proj-card">
         <div class="proj-tag"><span lang="en">AI Video Production</span><span lang="lv">AI video producēšana</span></div>
-        <div class="proj-name"><span lang="en">Script to final cut, fully AI-generated</span><span lang="lv">No scenārija līdz gala montāžai, pilnībā ar AI</span></div>
-        <div class="proj-desc"><span lang="en">Concept, storyboard, character design, animation and editing for social media, e-commerce and brand promotion. Background and outfit replacement in real footage.</span><span lang="lv">Koncepcija, kadrējuma plāns (storyboard), tēlu dizains, animācija un montāža sociālajiem tīkliem, e-komercijai un zīmolu popularizēšanai. Fona un apģērba nomaiņa reālos video.</span></div>
+        <div class="proj-name"><span lang="en">Script to final cut, combining AI-generated and real footage</span><span lang="lv">No scenārija līdz gatavam video: AI ģenerēti un reāli kadri</span></div>
+        <div class="proj-desc"><span lang="en">Concept, storyboard, character design, animation and editing for social media, e-commerce and brand promotion. Background and outfit replacement in real footage.</span><span lang="lv">Koncepcija, kadru plāns (storyboard), tēlu dizains, animācija un montāža sociālajiem tīkliem, e-komercijai un zīmolu popularizēšanai. Fona un apģērba nomaiņa reālos video.</span></div>
       </div>
 
       <div class="proj-card">
         <div class="proj-tag"><span lang="en">Image &amp; Characters</span><span lang="lv">Attēli un tēli</span></div>
-        <div class="proj-name"><span lang="en">Prompt engineering and character consistency</span><span lang="lv">Promptu inženierija un tēlu konsekvence</span></div>
+        <div class="proj-name"><span lang="en">Prompt engineering and character consistency</span><span lang="lv">Promptu inženierija un tēlu vienotība</span></div>
         <div class="proj-desc"><span lang="en">Image generation, characters that stay the same across scenes and formats, compositing and retouching.</span><span lang="lv">Attēlu ģenerēšana, tēli, kas saglabā vienotu izskatu dažādās ainās un formātos, attēlu kompozīcija un retušēšana.</span></div>
       </div>
 
       <div class="proj-card">
         <div class="proj-tag"><span lang="en">AI Music &amp; Audio</span><span lang="lv">AI mūzika un audio</span></div>
         <div class="proj-name"><span lang="en">Music, voice and ambient sound</span><span lang="lv">Mūzika, balss un fona skaņas</span></div>
-        <div class="proj-desc"><span lang="en">Music and audio for ads, AI voice acting, soundscapes. Original AI songs to my own and classic poetry, released on major streaming platforms.</span><span lang="lv">Mūzika un skaņa reklāmām, AI balss ierunāšana, skaņu ainavas. Oriģināldziesmas ar AI pēc maniem un klasiķu dzejoļiem, publicētas lielākajās straumēšanas platformās.</span></div>
+        <div class="proj-desc"><span lang="en">Music and audio for ads, AI voice generation (text-to-speech), ambient sound. AI songs set to my own poems and classic poetry, including commissioned songs; releasing tracks on streaming platforms.</span><span lang="lv">Mūzika un skaņa reklāmām, balss ģenerēšana no teksta (text-to-speech), atmosfēras skaņas. Dziesmas ar AI pēc maniem un klasiķu dzejoļiem, arī pēc pasūtījuma; dziesmu publicēšana straumēšanas platformās.</span></div>
       </div>
 
       <div class="proj-card">
         <div class="proj-tag"><span lang="en">Websites &amp; Automation</span><span lang="lv">Vietnes un automatizācija</span></div>
         <div class="proj-name"><span lang="en">Websites, AI tools and Telegram bots</span><span lang="lv">Tīmekļa vietnes, AI rīki un Telegram boti</span></div>
-        <div class="proj-desc"><span lang="en">Landing pages, blogs with their own CMS and portfolio sites on their own domains. Custom GPTs for visual creators (1K+ conversations) and bots that deliver daily AI news.</span><span lang="lv">Landing lapas, blogi ar savu CMS un portfolio vietnes savos domēnos. Pielāgoti GPT vizuālā satura veidotājiem (vairāk nekā 1000 sarunu) un boti, kas katru dienu piegādā AI ziņas.</span></div>
+        <div class="proj-desc"><span lang="en">Landing pages, blogs with their own CMS and portfolio sites on their own domains. Claude Skills and bots that deliver daily AI news.</span><span lang="lv">Landing lapas, blogi ar savu CMS un portfolio vietnes ar savu domēnu. Claude Skills un boti, kas katru dienu piegādā AI ziņas.</span></div>
       </div>
 
     </div>
@@ -634,7 +619,7 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
   <div class="section">
     <div class="two-col">
       <div>
-        <div class="slabel"><span lang="en">Education &amp; Development</span><span lang="lv">Izglītība un attīstība</span></div>
+        <div class="slabel"><span lang="en">Education &amp; Development</span><span lang="lv">Izglītība un profesionālā pilnveide</span></div>
         <div class="edu-items">
           <div class="edu-item">
             <div class="edu-marker"></div>
@@ -647,7 +632,7 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
             <div class="edu-marker"></div>
             <div>
               <div class="edu-degree"><span lang="en">Self-directed AI Specialisation</span><span lang="lv">Patstāvīga specializācija AI jomā</span></div>
-              <div class="edu-school"><span lang="en">Kling, Midjourney, Suno, ElevenLabs, Claude Code, n8n, GitHub etc. — courses, competitions, applied practice</span><span lang="lv">Kling, Midjourney, Suno, ElevenLabs, Claude Code, n8n, GitHub u. c. — kursi, konkursi, praktisks darbs</span></div>
+              <div class="edu-school"><span lang="en">Courses, competitions and hands-on practice with the leading generative AI tools</span><span lang="lv">Kursi, konkursi un praktisks darbs ar vadošajiem ģeneratīvā AI rīkiem</span></div>
               <div class="edu-dates"><span lang="en">Sep 2024 — Present</span><span lang="lv">2024. gada septembris — šobrīd</span></div>
             </div>
           </div>
@@ -656,14 +641,13 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
       <div>
         <div class="slabel"><span lang="en">Languages</span><span lang="lv">Valodas</span></div>
         <div class="lang-row" style="margin-bottom:16px">
-          <div class="lang-chip"><span lang="en"><strong>Russian</strong> Native</span><span lang="lv"><strong>Krievu</strong> dzimtā valoda</span></div>
-          <div class="lang-chip"><span lang="en"><strong>Latvian</strong> Fluent</span><span lang="lv"><strong>Latviešu</strong> teicami</span></div>
-          <div class="lang-chip"><span lang="en"><strong>English</strong> B2</span><span lang="lv"><strong>Angļu</strong> B2</span></div>
+          <div class="lang-chip"><span lang="en"><strong>Russian</strong> Native</span><span lang="lv"><strong>Krievu</strong> — dzimtā</span></div>
+          <div class="lang-chip"><span lang="en"><strong>Latvian</strong> Fluent</span><span lang="lv"><strong>Latviešu</strong> — brīvi</span></div>
+          <div class="lang-chip"><span lang="en"><strong>English</strong> B2</span><span lang="lv"><strong>Angļu</strong> — B2</span></div>
         </div>
-        <div class="slabel"><span lang="en">Additional</span><span lang="lv">Papildu informācija</span></div>
+        <div class="slabel"><span lang="en">Additional</span><span lang="lv">Papildinformācija</span></div>
         <div class="add-row">
           <span class="add-chip" lang="en">Based in Riga, Latvia</span>
-      <span class="add-chip" lang="lv">Dzīvesvieta: Rīga, Latvija</span>
           <span class="add-chip" lang="en">Category B Driver's License</span>
       <span class="add-chip" lang="lv">B kategorijas autovadītāja apliecība</span>
         </div>
@@ -735,7 +719,7 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
         letterRendering: true
       },
       jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak:    { mode: ['css', 'legacy'], avoid: ['.exp-item', '.proj-card', '.edu-item', '.header', '.etags', '.tgrid', '.slabel'] },
+      pagebreak:    { mode: ['css', 'legacy'], avoid: ['.exp-head', '.bullets li', '.proj-card', '.edu-item', '.header', '.etags', '.tgrid', '.slabel'] },
       // Enable clickable links
       enableLinks:  true
     };
