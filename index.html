@@ -350,6 +350,21 @@ a { color: inherit; text-decoration: none; }
 }
 .lang-chip strong { color: var(--t1); font-weight: 700; }
 
+/* AWARD (Latvian version: the line does not fit on page 1, so it lives here) */
+.award-card {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--al);
+  border: 1px solid var(--ab);
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--t2);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.award-card strong { display: block; color: var(--t1); font-weight: 700; }
+
 /* ADDITIONAL / FOOTER */
 .add-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .add-chip {
@@ -565,9 +580,8 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
           <li lang="en">Promotional content for <strong>Ogres novada Lāči</strong> youth hockey club.</li>
           <li lang="lv">Reklāmas saturs jauniešu hokeja klubam <strong>„Ogres novada Lāči”</strong>.</li>
         </ul>
-        <ul class="bullets award-list">
-          <li lang="en">Kling AI Ad Master Dual Challenges — 3rd Place (Popularity Award), March 2025</li>
-          <li lang="lv">Kling AI Ad Master Dual Challenges — 3. vieta (skatītāju simpātiju balva), 2025. gada marts</li>
+        <ul class="bullets award-list" lang="en">
+          <li>Kling AI Ad Master Dual Challenges — 3rd Place (Popularity Award), March 2025</li>
         </ul>
       </div>
     </div>
@@ -654,6 +668,10 @@ html[lang="en"] [lang="lv"], html[lang="lv"] [lang="en"] { display: none !import
         </div>
       </div>
       <div>
+        <div lang="lv">
+          <div class="slabel">Apbalvojumi</div>
+          <div class="award-card"><strong>Kling AI Ad Master Dual Challenges</strong><span>3. vieta (skatītāju simpātiju balva) · <span style="white-space:nowrap">2025. gada marts</span></span></div>
+        </div>
         <div class="slabel"><span lang="en">Languages</span><span lang="lv">Valodas</span></div>
         <div class="lang-row" style="margin-bottom:16px">
           <div class="lang-chip"><span lang="en"><strong>Russian</strong> Native</span><span lang="lv"><strong>Krievu</strong> — dzimtā</span></div>
